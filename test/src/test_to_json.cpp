@@ -44,13 +44,14 @@ TEST(test_to_json, to_json_minimal)
         {abacus::name{name0},
          abacus::uint64{abacus::kind::counter,
                         abacus::description{"An unsigned integer metric"},
-                        abacus::unit{"bytes"}, abacus::min{uint64_t{0U}},
+                        abacus::unit{"bytes"}, abacus::visibility::internal,
+                        abacus::min{uint64_t{0U}},
                         abacus::max{uint64_t{100U}}}},
         {abacus::name{name1},
          abacus::int64{abacus::kind::gauge,
                        abacus::description{"A signed integer metric"},
-                       abacus::unit{"USD"}, abacus::min{int64_t{-100}},
-                       abacus::max{int64_t{100}}}},
+                       abacus::unit{"USD"}, abacus::visibility::internal,
+                       abacus::min{int64_t{-100}}, abacus::max{int64_t{100}}}},
         {abacus::name{name2},
          abacus::constant{abacus::constant::boolean{true},
                           abacus::description{"A boolean constant"}}},
@@ -94,7 +95,8 @@ static const char* expected_json = R"({
       "offset" : 4,
       "unit" : "bytes"
     },
-    "value" : 42
+    "value" : 42,
+    "visibility" : "INTERNAL"
   },
   "metric1" : {
     "int64" : {
@@ -105,14 +107,16 @@ static const char* expected_json = R"({
       "offset" : 13,
       "unit" : "USD"
     },
-    "value" : -42
+    "value" : -42,
+    "visibility" : "INTERNAL"
   },
   "metric2" : {
     "constant" : {
       "boolean" : true,
       "description" : "A boolean constant"
     },
-    "value" : true
+    "value" : true,
+    "visibility" : "INTERNAL"
   },
   "metric3" : {
     "enum8" : {
@@ -137,14 +141,16 @@ static const char* expected_json = R"({
         }
       }
     },
-    "value" : 2
+    "value" : 2,
+    "visibility" : "INTERNAL"
   },
   "metric4" : {
     "boolean" : {
       "description" : "An unset boolean metric",
       "offset" : 24
     },
-    "value" : null
+    "value" : null,
+    "visibility" : "INTERNAL"
   }
 })";
 
@@ -160,13 +166,14 @@ TEST(test_to_json, to_json)
         {abacus::name{name0},
          abacus::uint64{abacus::kind::counter,
                         abacus::description{"An unsigned integer metric"},
-                        abacus::unit{"bytes"}, abacus::min{uint64_t{0U}},
+                        abacus::unit{"bytes"}, abacus::visibility::internal,
+                        abacus::min{uint64_t{0U}},
                         abacus::max{uint64_t{100U}}}},
         {abacus::name{name1},
          abacus::int64{abacus::kind::gauge,
                        abacus::description{"A signed integer metric"},
-                       abacus::unit{"USD"}, abacus::min{int64_t{-100}},
-                       abacus::max{int64_t{100}}}},
+                       abacus::unit{"USD"}, abacus::visibility::internal,
+                       abacus::min{int64_t{-100}}, abacus::max{int64_t{100}}}},
         {abacus::name{name2},
          abacus::constant{abacus::constant::boolean{true},
                           abacus::description{"A boolean constant"}}},

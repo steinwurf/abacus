@@ -278,6 +278,9 @@ metrics::metrics(const std::map<name, abacus::info>& info) : m_info(info)
                 [&](const auto&) { VERIFY(false, "Unsupported metric type"); }},
             info);
 
+        metric.set_visibility(static_cast<protobuf::Visibility>(
+            std::visit([](const auto& m) { return m.visibility; }, info)));
+
         m_metadata.mutable_metrics()->insert({name.value, metric});
     }
 

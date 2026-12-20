@@ -6,7 +6,16 @@ every change, see the Git log.
 
 Latest
 ------
-* tbd
+* Major: Every metric has a visibility, ``abacus::visibility::internal``
+  (the default) or ``abacus::visibility::published``, written right after
+  the unit, for example ``abacus::uint64{kind, description, unit,
+  abacus::visibility::published}``. In the numeric metrics it comes before
+  ``min`` and ``max``, so a declaration that sets ``min`` or ``max`` must now
+  give a visibility first. The metadata carries it as
+  ``Metric.visibility``: metadata from older writers has no such field and
+  reads as internal. Dashboards and exporters that must not break can read
+  only the published metrics. The full JSON of a view now includes
+  ``"visibility"`` for each metric.
 
 10.0.0
 ------

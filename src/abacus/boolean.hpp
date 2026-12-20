@@ -11,6 +11,7 @@
 
 #include "description.hpp"
 #include "kind.hpp"
+#include "visibility.hpp"
 
 namespace abacus
 {
@@ -27,6 +28,9 @@ struct boolean
 
     /// The description of the metric
     abacus::description description;
+
+    /// Whether the metric is published or internal (the default)
+    abacus::visibility visibility{abacus::visibility::internal};
 };
 }
 }

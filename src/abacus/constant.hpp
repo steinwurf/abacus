@@ -8,6 +8,7 @@
 #include "description.hpp"
 #include "unit.hpp"
 #include "version.hpp"
+#include "visibility.hpp"
 
 namespace abacus
 {
@@ -70,6 +71,9 @@ struct constant
 
     /// The unit of the constant
     abacus::unit unit{};
+
+    /// Whether the metric is published or internal (the default)
+    abacus::visibility visibility{abacus::visibility::internal};
 };
 }
 }

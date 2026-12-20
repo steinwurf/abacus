@@ -376,8 +376,9 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 
 inline constexpr Metric::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
-      : type_{},
-        _cached_size_{0},
+      : _cached_size_{0},
+        visibility_{static_cast< ::abacus::protobuf::Visibility >(0)},
+        type_{},
         _oneof_case_{} {}
 
 template <typename>
@@ -448,7 +449,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 }  // namespace protobuf
 }  // namespace abacus
 static const ::_pb::EnumDescriptor* PROTOBUF_NONNULL
-    file_level_enum_descriptors_abacus_2fprotobuf_2fmetrics_2eproto[2];
+    file_level_enum_descriptors_abacus_2fprotobuf_2fmetrics_2eproto[3];
 static constexpr const ::_pb::ServiceDescriptor *PROTOBUF_NONNULL *PROTOBUF_NULLABLE
     file_level_service_descriptors_abacus_2fprotobuf_2fmetrics_2eproto = nullptr;
 const ::uint32_t
@@ -597,8 +598,10 @@ const ::uint32_t
         ~0u,
         0,
         1,
-        0x004, // bitmap
+        0x085, // bitmap
+        PROTOBUF_FIELD_OFFSET(::abacus::protobuf::Metric, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::abacus::protobuf::Metric, _impl_._oneof_case_[0]),
+        15, // hasbit index offset
         ::_pbi::kInvalidFieldOffsetTag,
         ::_pbi::kInvalidFieldOffsetTag,
         ::_pbi::kInvalidFieldOffsetTag,
@@ -608,7 +611,18 @@ const ::uint32_t
         ::_pbi::kInvalidFieldOffsetTag,
         ::_pbi::kInvalidFieldOffsetTag,
         ::_pbi::kInvalidFieldOffsetTag,
+        PROTOBUF_FIELD_OFFSET(::abacus::protobuf::Metric, _impl_.visibility_),
         PROTOBUF_FIELD_OFFSET(::abacus::protobuf::Metric, _impl_.type_),
+        ~0u,
+        ~0u,
+        ~0u,
+        ~0u,
+        ~0u,
+        ~0u,
+        ~0u,
+        ~0u,
+        ~0u,
+        0,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::abacus::protobuf::MetricsMetadata_MetricsEntry_DoNotUse, _impl_._has_bits_),
         5, // hasbit index offset
@@ -643,8 +657,8 @@ static const ::_pbi::MigrationSchema
         {113, sizeof(::abacus::protobuf::Enum8Metric)},
         {124, sizeof(::abacus::protobuf::Constant)},
         {143, sizeof(::abacus::protobuf::Metric)},
-        {155, sizeof(::abacus::protobuf::MetricsMetadata_MetricsEntry_DoNotUse)},
-        {162, sizeof(::abacus::protobuf::MetricsMetadata)},
+        {168, sizeof(::abacus::protobuf::MetricsMetadata_MetricsEntry_DoNotUse)},
+        {175, sizeof(::abacus::protobuf::MetricsMetadata)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::abacus::protobuf::_UInt64Metric_default_instance_._instance,
@@ -704,7 +718,7 @@ const char descriptor_table_protodef_abacus_2fprotobuf_2fmetrics_2eproto[] ABSL_
     "\017\n\005int64\030\002 \001(\003H\000\022\021\n\007float64\030\003 \001(\001H\000\022\021\n\007b"
     "oolean\030\004 \001(\010H\000\022\020\n\006string\030\005 \001(\tH\000\022\023\n\013desc"
     "ription\030\006 \001(\t\022\021\n\004unit\030\007 \001(\tH\001\210\001\001B\007\n\005valu"
-    "eB\007\n\005_unit\"\304\003\n\006Metric\022-\n\010constant\030\001 \001(\0132"
+    "eB\007\n\005_unit\"\365\003\n\006Metric\022-\n\010constant\030\001 \001(\0132"
     "\031.abacus.protobuf.ConstantH\000\022/\n\006uint64\030\002"
     " \001(\0132\035.abacus.protobuf.UInt64MetricH\000\022-\n"
     "\005int64\030\003 \001(\0132\034.abacus.protobuf.Int64Metr"
@@ -715,22 +729,24 @@ const char descriptor_table_protodef_abacus_2fprotobuf_2fmetrics_2eproto[] ABSL_
     "32\030\007 \001(\0132\036.abacus.protobuf.Float32Metric"
     "H\000\022.\n\007boolean\030\010 \001(\0132\033.abacus.protobuf.Bo"
     "olMetricH\000\022-\n\005enum8\030\t \001(\0132\034.abacus.proto"
-    "buf.Enum8MetricH\000B\006\n\004type\"\371\001\n\017MetricsMet"
-    "adata\022\030\n\020protocol_version\030\001 \001(\r\022/\n\nendia"
-    "nness\030\002 \001(\0162\033.abacus.protobuf.Endianness"
-    "\022\022\n\nsync_value\030\003 \001(\007\022>\n\007metrics\030\004 \003(\0132-."
-    "abacus.protobuf.MetricsMetadata.MetricsE"
-    "ntry\032G\n\014MetricsEntry\022\013\n\003key\030\001 \001(\t\022&\n\005val"
-    "ue\030\002 \001(\0132\027.abacus.protobuf.Metric:\0028\001*!\n"
-    "\nEndianness\022\n\n\006LITTLE\020\000\022\007\n\003BIG\020\001*\036\n\004Kind"
-    "\022\t\n\005GAUGE\020\000\022\013\n\007COUNTER\020\001B\021Z\017abacus/proto"
-    "bufb\006proto3"
+    "buf.Enum8MetricH\000\022/\n\nvisibility\030\n \001(\0162\033."
+    "abacus.protobuf.VisibilityB\006\n\004type\"\371\001\n\017M"
+    "etricsMetadata\022\030\n\020protocol_version\030\001 \001(\r"
+    "\022/\n\nendianness\030\002 \001(\0162\033.abacus.protobuf.E"
+    "ndianness\022\022\n\nsync_value\030\003 \001(\007\022>\n\007metrics"
+    "\030\004 \003(\0132-.abacus.protobuf.MetricsMetadata"
+    ".MetricsEntry\032G\n\014MetricsEntry\022\013\n\003key\030\001 \001"
+    "(\t\022&\n\005value\030\002 \001(\0132\027.abacus.protobuf.Metr"
+    "ic:\0028\001*!\n\nEndianness\022\n\n\006LITTLE\020\000\022\007\n\003BIG\020"
+    "\001*)\n\nVisibility\022\014\n\010INTERNAL\020\000\022\r\n\tPUBLISH"
+    "ED\020\001*\036\n\004Kind\022\t\n\005GAUGE\020\000\022\013\n\007COUNTER\020\001B\021Z\017"
+    "abacus/protobufb\006proto3"
 };
 static ::absl::once_flag descriptor_table_abacus_2fprotobuf_2fmetrics_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_abacus_2fprotobuf_2fmetrics_2eproto = {
     false,
     false,
-    2411,
+    2503,
     descriptor_table_protodef_abacus_2fprotobuf_2fmetrics_2eproto,
     "abacus/protobuf/metrics.proto",
     &descriptor_table_abacus_2fprotobuf_2fmetrics_2eproto_once,
@@ -751,9 +767,15 @@ const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Endianness_descriptor
 }
 PROTOBUF_CONSTINIT const uint32_t Endianness_internal_data_[] = {
     131072u, 0u, };
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Kind_descriptor() {
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Visibility_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_abacus_2fprotobuf_2fmetrics_2eproto);
   return file_level_enum_descriptors_abacus_2fprotobuf_2fmetrics_2eproto[1];
+}
+PROTOBUF_CONSTINIT const uint32_t Visibility_internal_data_[] = {
+    131072u, 0u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Kind_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_abacus_2fprotobuf_2fmetrics_2eproto);
+  return file_level_enum_descriptors_abacus_2fprotobuf_2fmetrics_2eproto[2];
 }
 PROTOBUF_CONSTINIT const uint32_t Kind_internal_data_[] = {
     131072u, 0u, };
@@ -4863,6 +4885,10 @@ void Constant::InternalSwap(Constant* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) 
 
 class Metric::_Internal {
  public:
+  using HasBits =
+      decltype(::std::declval<Metric>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(Metric, _impl_._has_bits_);
   static constexpr ::int32_t kOneofCaseOffset =
       PROTOBUF_FIELD_OFFSET(::abacus::protobuf::Metric, _impl_._oneof_case_);
 };
@@ -4997,8 +5023,9 @@ PROTOBUF_NDEBUG_INLINE Metric::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
     const ::abacus::protobuf::Metric& from_msg)
-      : type_{},
+      : _has_bits_{from._has_bits_},
         _cached_size_{0},
+        type_{},
         _oneof_case_{from._oneof_case_[0]} {}
 
 Metric::Metric(
@@ -5014,6 +5041,7 @@ Metric::Metric(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.visibility_ = from._impl_.visibility_;
   switch (type_case()) {
     case TYPE_NOT_SET:
       break;
@@ -5051,12 +5079,13 @@ Metric::Metric(
 PROTOBUF_NDEBUG_INLINE Metric::Impl_::Impl_(
     ::google::protobuf::internal::InternalVisibility visibility,
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : type_{},
-        _cached_size_{0},
+      : _cached_size_{0},
+        type_{},
         _oneof_case_{} {}
 
 inline void Metric::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.visibility_ = {};
 }
 Metric::~Metric() {
   // @@protoc_insertion_point(destructor:abacus.protobuf.Metric)
@@ -5199,16 +5228,16 @@ Metric::GetClassData() const {
   return Metric_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<0, 9, 9, 0, 2>
+const ::_pbi::TcParseTable<0, 10, 9, 0, 2>
 Metric::_table_ = {
   {
-    0,  // no _has_bits_
+    PROTOBUF_FIELD_OFFSET(Metric, _impl_._has_bits_),
     0, // no _extensions_
-    9, 0,  // max_field_number, fast_idx_mask
+    10, 0,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294966784,  // skipmap
+    4294966272,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    9,  // num_field_entries
+    10,  // num_field_entries
     9,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     Metric_class_data_.base(),
@@ -5218,7 +5247,9 @@ Metric::_table_ = {
     ::_pbi::TcParser::GetTable<::abacus::protobuf::Metric>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    {::_pbi::TcParser::MiniParse, {}},
+    // .abacus.protobuf.Visibility visibility = 10;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Metric, _impl_.visibility_), 0>(),
+     {80, 0, 0, PROTOBUF_FIELD_OFFSET(Metric, _impl_.visibility_)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -5249,6 +5280,9 @@ Metric::_table_ = {
     // .abacus.protobuf.Enum8Metric enum8 = 9;
     {PROTOBUF_FIELD_OFFSET(Metric, _impl_.type_.enum8_), _Internal::kOneofCaseOffset + 0, 8,
     (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .abacus.protobuf.Visibility visibility = 10;
+    {PROTOBUF_FIELD_OFFSET(Metric, _impl_.visibility_), _Internal::kHasBitsOffset + 0, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::abacus::protobuf::Constant>()},
@@ -5271,7 +5305,9 @@ PROTOBUF_NOINLINE void Metric::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  _impl_.visibility_ = 0;
   clear_type();
+  _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
 
@@ -5348,6 +5384,15 @@ PROTOBUF_NOINLINE void Metric::Clear() {
     default:
       break;
   }
+  // .abacus.protobuf.Visibility visibility = 10;
+  if ((this_._impl_._has_bits_[0] & 0x00000001u) != 0) {
+    if (this_._internal_visibility() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteEnumToArray(
+          10, this_._internal_visibility(), target);
+    }
+  }
+
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -5371,6 +5416,16 @@ PROTOBUF_NOINLINE void Metric::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void)cached_has_bits;
 
+   {
+    // .abacus.protobuf.Visibility visibility = 10;
+    cached_has_bits = this_._impl_._has_bits_[0];
+    if ((cached_has_bits & 0x00000001u) != 0) {
+      if (this_._internal_visibility() != 0) {
+        total_size += 1 +
+                      ::_pbi::WireFormatLite::EnumSize(this_._internal_visibility());
+      }
+    }
+  }
   switch (this_.type_case()) {
     // .abacus.protobuf.Constant constant = 1;
     case kConstant: {
@@ -5443,6 +5498,13 @@ void Metric::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::google::
   ::uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
+  cached_has_bits = from._impl_._has_bits_[0];
+  if ((cached_has_bits & 0x00000001u) != 0) {
+    if (from._internal_visibility() != 0) {
+      _this->_impl_.visibility_ = from._impl_.visibility_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
   if (const uint32_t oneof_from_case = from._impl_._oneof_case_[0]) {
     const uint32_t oneof_to_case = _this->_impl_._oneof_case_[0];
     const bool oneof_needs_init = oneof_to_case != oneof_from_case;
@@ -5544,6 +5606,8 @@ void Metric::CopyFrom(const Metric& from) {
 void Metric::InternalSwap(Metric* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   using ::std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  swap(_impl_.visibility_, other->_impl_.visibility_);
   swap(_impl_.type_, other->_impl_.type_);
   swap(_impl_._oneof_case_[0], other->_impl_._oneof_case_[0]);
 }

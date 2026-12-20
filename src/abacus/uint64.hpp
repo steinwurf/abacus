@@ -10,6 +10,7 @@
 #include "max.hpp"
 #include "min.hpp"
 #include "unit.hpp"
+#include "visibility.hpp"
 
 namespace abacus
 {
@@ -30,6 +31,9 @@ struct uint64
 
     /// The unit of the metric
     abacus::unit unit{};
+
+    /// Whether the metric is published or internal (the default)
+    abacus::visibility visibility{abacus::visibility::internal};
 
     /// The minimum value of the metric
     abacus::min<type> min{};
