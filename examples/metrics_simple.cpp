@@ -27,7 +27,7 @@ int main()
          abacus::constant{
              abacus::constant::float64{22.3},
              abacus::description{"Fuel consumption in kilometers per liter"},
-             abacus::unit{"km/l"}}},
+             abacus::unit{"km/l"}, abacus::visibility::published}},
         {abacus::name{"wheels"},
          abacus::constant{abacus::constant::uint64{4},
                           abacus::description{"Wheels on the car"},

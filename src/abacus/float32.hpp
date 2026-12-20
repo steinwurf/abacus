@@ -36,14 +36,14 @@ struct float32
     /// The unit of the metric
     abacus::unit unit{};
 
+    /// Whether the metric is published or internal (the default)
+    abacus::visibility visibility{abacus::visibility::internal};
+
     /// The minimum value of the metric
     abacus::min<type> min{};
 
     /// The maximum value of the metric
     abacus::max<type> max{};
-
-    /// Whether the metric is published or internal (the default)
-    abacus::visibility visibility{abacus::visibility::internal};
 };
 }
 }

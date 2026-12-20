@@ -550,22 +550,33 @@ TEST(test_metrics, reset)
 
 TEST(test_metrics, visibility)
 {
-    abacus::uint64 published{abacus::kind::counter,
-                             abacus::description{"A published counter"}};
-    published.visibility = abacus::visibility::published;
-
-    abacus::constant published_constant{abacus::constant::str{"device"},
-                                        abacus::description{"A published key"}};
-    published_constant.visibility = abacus::visibility::published;
-
     std::map<abacus::name, abacus::info> infos = {
-        {abacus::name{"published"}, published},
-        {abacus::name{"published_constant"}, published_constant},
+        {abacus::name{"published"},
+         abacus::uint64{abacus::kind::counter,
+                        abacus::description{"A published counter"},
+                        abacus::unit{"bytes"}, abacus::visibility::published}},
+        {abacus::name{"published_constant"},
+         abacus::constant{abacus::constant::str{"device"},
+                          abacus::description{"A published key"},
+                          abacus::unit{}, abacus::visibility::published}},
         {abacus::name{"internal"},
          abacus::uint64{abacus::kind::counter,
                         abacus::description{"An internal counter"}}},
         {abacus::name{"internal_bool"},
-         abacus::boolean{abacus::description{"An internal boolean"}}}};
+         abacus::boolean{abacus::description{"An internal boolean"}}},
+        {abacus::name{"published_bool"},
+         abacus::boolean{abacus::description{"A published boolean"},
+                         abacus::visibility::published}},
+        {abacus::name{"published_float"},
+         abacus::float32{abacus::kind::gauge,
+                         abacus::description{"A published gauge"},
+                         abacus::unit{"%"}, abacus::visibility::published,
+                         abacus::min{0.0F}, abacus::max{100.0F}}},
+        {abacus::name{"published_enum"},
+         abacus::enum8{abacus::description{"A published enum"},
+                       {{test_enum::value0, {"value0", "The value for 0"}}},
+                       abacus::unit{},
+                       abacus::visibility::published}}};
 
     abacus::metrics metrics(infos);
     const auto& written = metrics.metadata().metrics();
@@ -576,6 +587,12 @@ TEST(test_metrics, visibility)
     EXPECT_EQ(abacus::protobuf::INTERNAL, written.at("internal").visibility());
     EXPECT_EQ(abacus::protobuf::INTERNAL,
               written.at("internal_bool").visibility());
+    EXPECT_EQ(abacus::protobuf::PUBLISHED,
+              written.at("published_bool").visibility());
+    EXPECT_EQ(abacus::protobuf::PUBLISHED,
+              written.at("published_float").visibility());
+    EXPECT_EQ(abacus::protobuf::PUBLISHED,
+              written.at("published_enum").visibility());
 
     // A reader sees the same visibility
     std::vector<uint8_t> metadata(metrics.metadata_bytes());
