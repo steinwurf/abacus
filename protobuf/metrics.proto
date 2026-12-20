@@ -8,6 +8,14 @@ enum Endianness {
     BIG = 1;     // Big-endian byte order
 }
 
+// Whether a metric is part of the published interface. A metric is internal
+// unless it is marked published, so metadata without this field (from older
+// writers) reads as internal.
+enum Visibility {
+    INTERNAL = 0;   // May change or disappear in any release
+    PUBLISHED = 1;  // Kept stable for dashboards and exporters
+}
+
 enum Kind {
     GAUGE = 0;    // Gauge metric
     COUNTER = 1;  // Counter metric
@@ -120,6 +128,7 @@ message Metric
         BoolMetric boolean = 8;     // Metadata for boolean metrics
         Enum8Metric enum8 = 9;     // Metadata for enumerated metrics
     }
+    Visibility visibility = 10;    // Published or internal (default)
 }
 
 // Metadata collection for all metrics

@@ -63,6 +63,8 @@ enum Endianness : int;
 extern const uint32_t Endianness_internal_data_[];
 enum Kind : int;
 extern const uint32_t Kind_internal_data_[];
+enum Visibility : int;
+extern const uint32_t Visibility_internal_data_[];
 class BoolMetric;
 struct BoolMetricDefaultTypeInternal;
 extern BoolMetricDefaultTypeInternal _BoolMetric_default_instance_;
@@ -129,6 +131,9 @@ internal::EnumTraitsT<::abacus::protobuf::Endianness_internal_data_>
 template <>
 internal::EnumTraitsT<::abacus::protobuf::Kind_internal_data_>
     internal::EnumTraitsImpl::value<::abacus::protobuf::Kind>;
+template <>
+internal::EnumTraitsT<::abacus::protobuf::Visibility_internal_data_>
+    internal::EnumTraitsImpl::value<::abacus::protobuf::Visibility>;
 }  // namespace protobuf
 }  // namespace google
 
@@ -168,6 +173,42 @@ inline const ::std::string& Endianness_Name(Endianness value) {
 inline bool Endianness_Parse(
     ::absl::string_view name, Endianness* PROTOBUF_NONNULL value) {
   return ::google::protobuf::internal::ParseNamedEnum<Endianness>(Endianness_descriptor(), name,
+                                           value);
+}
+enum Visibility : int {
+  INTERNAL = 0,
+  PUBLISHED = 1,
+  Visibility_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  Visibility_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t Visibility_internal_data_[];
+inline constexpr Visibility Visibility_MIN =
+    static_cast<Visibility>(0);
+inline constexpr Visibility Visibility_MAX =
+    static_cast<Visibility>(1);
+inline bool Visibility_IsValid(int value) {
+  return 0 <= value && value <= 1;
+}
+inline constexpr int Visibility_ARRAYSIZE = 1 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Visibility_descriptor();
+template <typename T>
+const ::std::string& Visibility_Name(T value) {
+  static_assert(::std::is_same<T, Visibility>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to Visibility_Name().");
+  return Visibility_Name(static_cast<Visibility>(value));
+}
+template <>
+inline const ::std::string& Visibility_Name(Visibility value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<Visibility_descriptor, 0, 1>(
+      static_cast<int>(value));
+}
+inline bool Visibility_Parse(
+    ::absl::string_view name, Visibility* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<Visibility>(Visibility_descriptor(), name,
                                            value);
 }
 enum Kind : int {
@@ -2983,6 +3024,7 @@ class Metric final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
+    kVisibilityFieldNumber = 10,
     kConstantFieldNumber = 1,
     kUint64FieldNumber = 2,
     kInt64FieldNumber = 3,
@@ -2993,6 +3035,16 @@ class Metric final : public ::google::protobuf::Message
     kBooleanFieldNumber = 8,
     kEnum8FieldNumber = 9,
   };
+  // .abacus.protobuf.Visibility visibility = 10;
+  void clear_visibility() ;
+  ::abacus::protobuf::Visibility visibility() const;
+  void set_visibility(::abacus::protobuf::Visibility value);
+
+  private:
+  ::abacus::protobuf::Visibility _internal_visibility() const;
+  void _internal_set_visibility(::abacus::protobuf::Visibility value);
+
+  public:
   // .abacus.protobuf.Constant constant = 1;
   bool has_constant() const;
   private:
@@ -3181,7 +3233,7 @@ class Metric final : public ::google::protobuf::Message
   inline bool has_type() const;
   inline void clear_has_type();
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 9,
+  static const ::google::protobuf::internal::TcParseTable<0, 10,
                                    9, 0,
                                    2>
       _table_;
@@ -3201,6 +3253,9 @@ class Metric final : public ::google::protobuf::Message
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
         const Metric& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    int visibility_;
     union TypeUnion {
       constexpr TypeUnion() : _constinit_{} {}
       ::google::protobuf::internal::ConstantInitialized _constinit_;
@@ -3214,7 +3269,6 @@ class Metric final : public ::google::protobuf::Message
       ::google::protobuf::Message* PROTOBUF_NULLABLE boolean_;
       ::google::protobuf::Message* PROTOBUF_NULLABLE enum8_;
     } type_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
     ::uint32_t _oneof_case_[1];
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -6552,6 +6606,30 @@ inline ::abacus::protobuf::Enum8Metric* PROTOBUF_NONNULL Metric::mutable_enum8()
   return _msg;
 }
 
+// .abacus.protobuf.Visibility visibility = 10;
+inline void Metric::clear_visibility() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.visibility_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline ::abacus::protobuf::Visibility Metric::visibility() const {
+  // @@protoc_insertion_point(field_get:abacus.protobuf.Metric.visibility)
+  return _internal_visibility();
+}
+inline void Metric::set_visibility(::abacus::protobuf::Visibility value) {
+  _internal_set_visibility(value);
+  _impl_._has_bits_[0] |= 0x00000001u;
+  // @@protoc_insertion_point(field_set:abacus.protobuf.Metric.visibility)
+}
+inline ::abacus::protobuf::Visibility Metric::_internal_visibility() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::abacus::protobuf::Visibility>(_impl_.visibility_);
+}
+inline void Metric::_internal_set_visibility(::abacus::protobuf::Visibility value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.visibility_ = value;
+}
+
 inline bool Metric::has_type() const {
   return type_case() != TYPE_NOT_SET;
 }
@@ -6685,6 +6763,12 @@ struct is_proto_enum<::abacus::protobuf::Endianness> : std::true_type {};
 template <>
 inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::abacus::protobuf::Endianness>() {
   return ::abacus::protobuf::Endianness_descriptor();
+}
+template <>
+struct is_proto_enum<::abacus::protobuf::Visibility> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::abacus::protobuf::Visibility>() {
+  return ::abacus::protobuf::Visibility_descriptor();
 }
 template <>
 struct is_proto_enum<::abacus::protobuf::Kind> : std::true_type {};

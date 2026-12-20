@@ -12,6 +12,7 @@
 #include "max.hpp"
 #include "min.hpp"
 #include "unit.hpp"
+#include "visibility.hpp"
 
 namespace abacus
 {
@@ -40,6 +41,9 @@ struct float32
 
     /// The maximum value of the metric
     abacus::max<type> max{};
+
+    /// Whether the metric is published or internal (the default)
+    abacus::visibility visibility{abacus::visibility::internal};
 };
 }
 }

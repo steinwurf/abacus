@@ -6,7 +6,13 @@ every change, see the Git log.
 
 Latest
 ------
-* tbd
+* Minor: Every metric has a visibility, ``abacus::visibility::internal``
+  (the default) or ``abacus::visibility::published``. The metadata carries
+  it as ``Metric.visibility``. Metadata from older writers has no such field
+  and reads as internal, and metrics declared without a visibility stay
+  internal. Dashboards and exporters that must not break can read only the
+  published metrics. The full JSON of a view now includes ``"visibility"``
+  for each metric.
 
 10.0.0
 ------

@@ -94,7 +94,8 @@ static const char* expected_json = R"({
       "offset" : 4,
       "unit" : "bytes"
     },
-    "value" : 42
+    "value" : 42,
+    "visibility" : "INTERNAL"
   },
   "metric1" : {
     "int64" : {
@@ -105,14 +106,16 @@ static const char* expected_json = R"({
       "offset" : 13,
       "unit" : "USD"
     },
-    "value" : -42
+    "value" : -42,
+    "visibility" : "INTERNAL"
   },
   "metric2" : {
     "constant" : {
       "boolean" : true,
       "description" : "A boolean constant"
     },
-    "value" : true
+    "value" : true,
+    "visibility" : "INTERNAL"
   },
   "metric3" : {
     "enum8" : {
@@ -137,14 +140,16 @@ static const char* expected_json = R"({
         }
       }
     },
-    "value" : 2
+    "value" : 2,
+    "visibility" : "INTERNAL"
   },
   "metric4" : {
     "boolean" : {
       "description" : "An unset boolean metric",
       "offset" : 24
     },
-    "value" : null
+    "value" : null,
+    "visibility" : "INTERNAL"
   }
 })";
 
