@@ -6,6 +6,10 @@ every change, see the Git log.
 
 Latest
 ------
+* tbd
+
+11.0.0
+------
 * Major: Every metric has a visibility, ``abacus::visibility::internal``
   (the default) or ``abacus::visibility::published``, written right after
   the unit, for example ``abacus::uint64{kind, description, unit,
